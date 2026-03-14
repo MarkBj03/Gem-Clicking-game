@@ -2922,7 +2922,7 @@ function _relicsForPrestige(n){
 
 // Prestige threshold: 1M, 10M, 100M, 1B, 10B, ... ×10 each prestige
 function _prestigeThreshold(count){
-    return 1_000_000 * Math.pow(10, count);
+    return 1_000_000 * Math.pow(2.4, count);
 }
 
 function _buildUnlockPreview(){
