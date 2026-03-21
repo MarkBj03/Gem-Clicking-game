@@ -1155,7 +1155,7 @@ function playSkillAnim_TimeWarp(){
 
     // ── Play ZA WARUDO sound ──
     try{
-        const zaSound = new Audio('./hd-stardust-crusaders-za-warudo_1.mp3');
+        const zaSound = new Audio('./assets/audio/hd-stardust-crusaders-za-warudo_1.mp3');
         zaSound.volume = 0.85;
         zaSound.play().catch(()=>{});
     }catch(e){}
