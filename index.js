@@ -1151,7 +1151,7 @@ function playSkillAnim_TimeWarp(){
     const SCY = window.innerHeight / 2;
     const maxR = Math.sqrt(SCX*SCX + SCY*SCY) * 2.2;
     const buffMs = 6000;
-    const DELAY = 700; // ← increase this number (ms) to show text longer before animations start
+    const DELAY = 2095; // ← increase this number (ms) to show text longer before animations start
 
     // ── Play ZA WARUDO sound ──
     try{
