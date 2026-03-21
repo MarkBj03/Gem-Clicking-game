@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysian Hooman Slave</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ INTRO SCREEN ══ -->
+<div id="intro-screen" class="intro-screen">
+    <div class="intro-particles" aria-hidden="true"></div>
+
+    <!-- Floating gem orbs background -->
+    <div class="intro-bg-orbs" aria-hidden="true">
+        <div class="intro-orb intro-orb--1"></div>
+        <div class="intro-orb intro-orb--2"></div>
+        <div class="intro-orb intro-orb--3"></div>
+    </div>
+
+    <div class="intro-content">
+        <!-- Animated gem with rings -->
+        <div class="intro-gem-wrap">
+            <div class="intro-gem-ring intro-gem-ring--outer" aria-hidden="true"></div>
+            <div class="intro-gem-ring intro-gem-ring--inner" aria-hidden="true"></div>
+            <img src="/assets/gem.png" alt="" class="intro-gem-img" draggable="false">
+            <div class="intro-gem-glow" aria-hidden="true"></div>
+            <!-- Floating gems -->
+            <div class="intro-mini-gem" style="--gx:-55px;--gy:-30px;--gd:0s">💎</div>
+            <div class="intro-mini-gem" style="--gx:60px;--gy:-20px;--gd:0.4s">✦</div>
+            <div class="intro-mini-gem" style="--gx:-45px;--gy:40px;--gd:0.8s">🔮</div>
+            <div class="intro-mini-gem" style="--gx:50px;--gy:35px;--gd:1.2s">⭐</div>
+        </div>
+
+        <!-- Title -->
+        <div class="intro-title-block">
+            <h1 class="intro-title">Malaysian<br><span class="intro-title-accent">Hooman Slave</span></h1>
+            <p class="intro-tagline">⚡ Idle Clicker Adventure ⚡</p>
+        </div>
+
+        <!-- Stats row (idle game teaser) -->
+        <div class="intro-stats-row">
+            <div class="intro-stat">💎 Click Gems</div>
+            <div class="intro-stat-sep">·</div>
+            <div class="intro-stat">✦ Prestige</div>
+            <div class="intro-stat-sep">·</div>
+            <div class="intro-stat">🏺 Artifacts</div>
+            <div class="intro-stat-sep">·</div>
+            <div class="intro-stat">🌳 Skill Tree</div>
+        </div>
+
+        <!-- Main action buttons -->
+        <div class="intro-actions">
+            <button class="intro-btn intro-btn--play" id="intro-play-btn">
+                <span class="intro-btn-icon">▶</span>
+                <span class="intro-btn-text">
+                    <span class="intro-btn-main">New Game</span>
+                    <span class="intro-btn-sub">Start fresh adventure</span>
+                </span>
+            </button>
+            <button class="intro-btn intro-btn--load" id="intro-load-btn">
+                <span class="intro-btn-icon">⏪</span>
+                <span class="intro-btn-text">
+                    <span class="intro-btn-main">Continue</span>
+                    <span class="intro-btn-sub">Load saved progress</span>
+                </span>
+            </button>
+        </div>
+
+        <!-- Secondary buttons -->
+        <div class="intro-secondary">
+            <button class="intro-btn-sm intro-btn--tutorial" id="intro-tutorial-btn">ℹ️ How to Play</button>
+            <button class="intro-btn-sm intro-btn--patchnotes" id="intro-patchnotes-btn">📋 Patch Notes</button>
+        </div>
+
+        <!-- Creator credit -->
+        <div class="intro-credits">
+            <span class="intro-credits-label">Created by</span>
+            <span class="intro-credits-name">MarkusT</span>
+        </div>
+
+        <p class="intro-hint">💡 Prestige for Relics &amp; unlock powerful Skill Tree upgrades!</p>
+    </div>
+</div>
+
+<!-- ══ PAUSE SCREEN ══ -->
+<div id="pause-screen" class="pause-screen" style="display:none">
+    <div class="pause-backdrop" onclick="resumeGame()"></div>
+    <div class="pause-content">
+        <div class="pause-icon-big">&#9208;</div>
+        <h2 class="pause-title">Game Paused</h2>
+        <p class="pause-sub">Malaysian Hooman Slave &mdash; by MarkusT</p>
+        <div id="pause-save-status" class="pause-save-status" style="display:none">
+            <span class="pause-save-check">&#10003;</span> Game Saved
+        </div>
+        <div class="pause-actions">
+            <button class="pause-btn pause-btn--resume" id="pause-resume-btn">&#9654;&ensp;Resume</button>
+            <button class="pause-btn" id="pause-save-btn">&#128190;&ensp;Save Game</button>
+            <button class="pause-btn" id="pause-load-btn">&#9851;&ensp;Load Save</button>
+            <button class="pause-btn pause-btn--patchnotes" id="pause-patchnotes-btn">&#128203;&ensp;Patch Notes</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ MAIN GAME ══ -->
+<section>
+    <!-- Top bar: relic + util buttons -->
+    <div class="top-bar">
+        <div class="relic">&#10022; Relic: <span id="relic">0</span></div>
+        <span id="save-indicator" class="save-indicator">✓ Saved</span>
+        <div class="util-buttons">
+            <button class="util-button achievements-btn" id="achievements-top-btn" title="Achievements" onclick="showAchievements()">🏆 Achievements</button>
+            <button class="util-button pause-game-btn" id="pause-game-btn" onclick="pauseGame()" title="Pause">&#9208;</button>
+        </div>
+    </div>
+
+    <div class="main">
+
+        <!-- LEFT SIDEBAR: upgrades only -->
+        <div class="col-left shop-col">
+            <!-- UPGRADE TEMPLATE -->
+            <script id="upgrade-template" type="text/template">
+  <div class="upgrade type-{{type}}" onclick="buyUpgrade('{{id}}')" id="{{id}}-upgrade" tabindex="0" role="button">
+    <div class="left-section"><img src="{{image}}" alt="" class="upgrade-img" draggable="false"></div>
+    <div class="mid-section">
+      <h4>{{title}}</h4>
+      <div class="cost-info">
+        <p class="cost-text"><span class="{{id}}-cost">{{cost}}</span></p>
+        <img src="assets/gem.png" alt="" class="gem-img" draggable="false">
+      </div>
+    </div>
+    <div class="right-section">Level <span class="{{id}}-level">0</span></div>
+    <div class="next-level-info" id="{{id}}-next-level">
+      <p id="{{id}}-next-p">+<span class="{{id}}-increase">{{increase}}</span> gems <br/> per click</p>
+    </div>
+  </div>
+</script>
+
+            <!-- Shop header: label + quantity -->
+            <div class="shop-header">
+                <div class="shop-title-row">
+                    <span class="shop-title">🛒 Upgrades</span>
+                    <div class="mult-btn-group">
+                        <button class="mult-btn mult-btn--active" id="mult-x1">x1</button>
+                        <button class="mult-btn" id="mult-x5">x5</button>
+                        <button class="mult-btn" id="mult-x10">x10</button>
+                        <button class="mult-btn mult-btn--max" id="mult-max">Max</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upgrades list only -->
+            <div id="upgrade-list"></div>
+
+            <!-- Fighters dock -->
+            <div id="fighters-dock" class="fighters-dock">
+                <div class="fighters-label">⚔️ Fighters</div>
+            </div>
+
+            <!-- Stats pinned at bottom -->
+            <div class="statistics">
+                <div class="stat-row">
+                    <span class="stat-label">👆 Money/click</span>
+                    <span id="gpc-text" class="pink-text stat-value">1</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">⏱ Money/sec</span>
+                    <span id="gps-text" class="pink-text stat-value">0</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-row">
+                    <span class="stat-label">⚡ Crit</span>
+                    <span id="crit-text" class="pink-text stat-value">0.00%</span>
+                </div>
+                <div id="crit-breakdown" class="crit-breakdown">Art: 0% · Skill: 0% · Tree: 0%</div>
+                <div class="stat-divider"></div>
+                <div class="stat-row">
+                    <span class="stat-label">✦ Prestige</span>
+                    <span id="prestige-count-stat" class="pink-text stat-value">10</span>
+                </div>
+                <div class="stat-row" style="font-size:10px;opacity:0.45;">
+                    <span>Next</span><span id="prestige-threshold">25K</span>
+                </div>
+                <div class="prestige-prog-track"><div class="prestige-prog-bar" id="prestige-progress" style="width:0%"></div></div>
+                <div class="stat-row" style="font-size:9px;opacity:0.3;margin-top:2px;">
+                    <span>Cap</span><span id="upgrade-cap-stat">Lv20</span>
+                </div>
+                <!-- Auto-prestige toggle — always visible -->
+                <div class="stat-divider"></div>
+                <div class="stat-row auto-prestige-row">
+                    <span class="stat-label" style="font-size:10px;">⚡ Auto-Prestige</span>
+                    <button class="auto-prestige-toggle" id="auto-prestige-toggle"
+                        onclick="window._autoPrestigeEnabled=!window._autoPrestigeEnabled;this.classList.toggle('active',window._autoPrestigeEnabled);this.textContent=window._autoPrestigeEnabled?'ON':'OFF';"
+                        title="Toggle Auto-Prestige">OFF</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CENTER: gem showcase -->
+        <div class="col-center gem-col">
+            <button class="skill-tree-float-btn" onclick="showSkillTree()" title="Skill Tree">
+                🌳 <span>Skill Tree</span>
+                <span class="st-relic-badge" id="st-relic-badge"></span>
+            </button>
+            <div class="gem-money-label">
+                <span class="gem-cost pink-text money-display">0</span>
+                <span class="money-label-sub">Money$</span>
+            </div>
+            <div class="gem-image-container">
+                <img src="/assets/gem.png" alt="" class="gem-image" onclick="incrementGem(event)" draggable="false">
+                <div class="sparkle-layer" aria-hidden="true"></div>
+                <canvas id="particle-canvas" aria-hidden="true"></canvas>
+                <div id="active-buffs-container" class="active-buffs-container"></div>
+            </div>
+            <!-- Prestige area: button only (shown when ready) -->
+            <div class="prestige-area" id="prestige-area" style="display:none">
+                <button id="prestige-button" class="prestige-button" onclick="prestige()">
+                    <span class="pb-icon">✦</span>
+                    <span class="pb-label">PRESTIGE</span>
+                    <span class="pb-sub">Reset &amp; grow stronger</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR: skills + artifacts panel -->
+        <div class="col-right right-panel">
+            <!-- Skills & Artifacts toggle buttons -->
+            <div class="right-panel-tabs">
+                <button class="rp-tab rp-tab--active" id="rp-tab-skills" onclick="showRightPanel('skills')">🔮 Skills</button>
+                <button class="rp-tab" id="rp-tab-artifacts" onclick="showRightPanel('artifacts')">🏺 Artifacts</button>
+            </div>
+
+            <!-- Skills panel — upgrades-container is inside so cards render directly here -->
+            <div id="rp-skills" class="rp-panel rp-panel--active">
+                <div id="upgrades-container"></div>
+            </div>
+
+            <!-- Artifacts panel -->
+            <div id="rp-artifacts" class="rp-panel" style="display:none;"></div>
+
+            <!-- Active artifacts (always visible below tabs) -->
+            <div id="artifact-buffs-panel" class="artifact-buffs-panel">
+                <div class="abp-header">
+                    <span class="abp-icon">✦</span>
+                    <span class="abp-title">Active Artifacts</span>
+                    <span class="abp-count" id="abp-count">0</span>
+                </div>
+                <div id="artifact-status" class="artifact-status"></div>
+                <div class="abp-empty" id="abp-empty">No artifacts yet</div>
+            </div>
+        </div>
+
+    </div><!-- .main -->
+</section>
+
+<!-- ══ TUTORIAL OVERLAY ══ -->
+<!-- ══ ACHIEVEMENTS OVERLAY ══ -->
+<div id="achievements-overlay" class="tutorial-overlay" style="display:none">
+    <div class="tutorial-box" style="max-width:620px;width:96vw;max-height:85vh;">
+        <div class="tut-header">
+            <h2>🏆 Achievements</h2>
+            <p id="ach-progress-text">0 / 0 unlocked</p>
+        </div>
+        <div id="ach-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;"></div>
+        <button class="tut-close" id="ach-close-btn">Close</button>
+    </div>
+</div>
+
+<div id="tutorial-overlay" class="tutorial-overlay" style="display:none">
+    <div class="tutorial-box">
+        <div class="tut-header">
+            <h2>How to Play</h2>
+            <p>Malaysian Hooman Slave — by MarkusT</p>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">⬡ The Basics</div>
+            <div class="tut-item"><span class="tut-icon">💎</span><span>Click the gem to earn <b>Money$</b>. Each click gives you gems based on your Money/click stat.</span></div>
+            <div class="tut-item"><span class="tut-icon">🐱</span><span>The <b>Clicker</b> upgrade increases your Money/click. All others add passive Money/second income.</span></div>
+            <div class="tut-item"><span class="tut-icon">📈</span><span>Upgrades have a <b>level cap</b> that starts at Lv10. Prestige to raise it — every prestige adds +10 more levels.</span></div>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">⚡ Crits &amp; Super Crits</div>
+            <div class="tut-item"><span class="tut-icon">⚡</span><span><b>Crit hits</b> multiply your click damage. Crit chance comes from Artifacts and Skills.</span></div>
+            <div class="tut-item"><span class="tut-icon">★</span><span>Push crit chance <b>above 100%</b> to unlock <b>Super Crits</b> — the excess% triggers a 3× multiplier burst with a full screen effect.</span></div>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">🔮 Skills</div>
+            <div class="tut-item"><span class="tut-icon">🔮</span><span>Skills are active abilities on a cooldown. Activate them for temporary boosts like crit storms, time warps, and gem overflows.</span></div>
+            <div class="tut-item"><span class="tut-icon">⏱</span><span>Each skill has a <b>duration</b> and <b>cooldown</b>. The hexagonal buff indicator below the gem shows remaining time.</span></div>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">🏺 Artifacts</div>
+            <div class="tut-item"><span class="tut-icon">🏺</span><span>Artifacts use <b>Relics</b> (not gems). They provide permanent multipliers to all income — stack levels for bigger bonuses.</span></div>
+            <div class="tut-item"><span class="tut-icon">✦</span><span>Your active artifacts and their current multipliers are always visible in the <b>Active Artifacts</b> panel on the right. Hover any card for full details.</span></div>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">✦ Prestige</div>
+            <div class="tut-item"><span class="tut-icon">✦</span><span>Prestiging <b>resets</b> your gems and upgrades but earns <b>Relics</b> based on how many gems you had.</span></div>
+            <div class="tut-item"><span class="tut-icon">📊</span><span>The prestige <b>threshold grows ×10 each time</b>: first at 1M, then 10M, 100M, 1B… The progress bar in your stats shows how close you are.</span></div>
+            <div class="tut-item"><span class="tut-icon">🎨</span><span>Each prestige changes the <b>background theme</b> to a new color. Reach Prestige 5 for stars, 10 for a grid, 15 for aurora ribbons.</span></div>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">👾 Avatars</div>
+            <div class="tut-item"><span class="tut-icon">👾</span><span>Buy upgrades and their <b>avatar</b> appears to the left of the gem, attacking it passively. More avatars = faster attack rate.</span></div>
+        </div>
+
+        <button class="tut-close" id="tut-close-btn">Got it — Let's Play! 🎮</button>
+    </div>
+</div>
+
+<!-- ══ PATCH NOTES OVERLAY ══ -->
+<div id="patchnotes-overlay" class="tutorial-overlay" style="display:none">
+    <div class="tutorial-box patchnotes-box">
+        <div class="tut-header">
+            <h2>📋 Patch Notes</h2>
+            <p>Malaysian Hooman Slave — Update History</p>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">v0.4 — Balance &amp; Polish</div>
+            <div class="tut-item"><span class="tut-icon">✦</span><span><b>Prestige relic rewards</b> are now fixed incremental amounts: 10 → 25 → 50 → 90 → 150... instead of based on gem count.</span></div>
+            <div class="tut-item"><span class="tut-icon">🔒</span><span><b>Sequential upgrade reveal</b> — upgrades beyond the first two are hidden until you unlock them. Same system for Skills and Artifacts.</span></div>
+            <div class="tut-item"><span class="tut-icon">💎</span><span><b>Upgrade level cap</b> starts at Lv40. Every prestige adds +10 more levels.</span></div>
+            <div class="tut-item"><span class="tut-icon">✦</span><span><b>Prestige button</b> now pulses gold and shows a confirmation dialog with relic preview.</span></div>
+            <div class="tut-item"><span class="tut-icon">★</span><span><b>Super Crit</b> — push crit chance above 100% for a 3× screen-shake burst.</span></div>
+            <div class="tut-item"><span class="tut-icon">💾</span><span><b>Autosave</b> every 60 seconds. Save timestamp shown in the top bar.</span></div>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">v0.3 — Skills &amp; Artifacts</div>
+            <div class="tut-item"><span class="tut-icon">🔮</span><span><b>Active Artifacts panel</b> shows your equipped artifacts and their multipliers on the right side.</span></div>
+            <div class="tut-item"><span class="tut-icon">⚡</span><span><b>Crit system</b> added — artifacts and skills can grant crit chance for bonus click damage.</span></div>
+            <div class="tut-item"><span class="tut-icon">👾</span><span><b>Avatar attack panel</b> — your purchased units appear and attack the gem with random timing.</span></div>
+            <div class="tut-item"><span class="tut-icon">🛡</span><span><b>Anti-autoclicker</b> — clicks capped at 20/sec to keep things fair.</span></div>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">v0.2 — Prestige System</div>
+            <div class="tut-item"><span class="tut-icon">✦</span><span><b>Prestige</b> introduced — reset for Relics and unlock new upgrades. Background theme changes per prestige.</span></div>
+            <div class="tut-item"><span class="tut-icon">📈</span><span><b>Scaling prestige thresholds</b> — 1M → 10M → 100M → 1B (×10 each time).</span></div>
+            <div class="tut-item"><span class="tut-icon">🎨</span><span><b>Animated backgrounds</b> with particles, stars, grid, and aurora ribbons unlocking at P5/P10/P15.</span></div>
+        </div>
+
+        <div class="tut-section">
+            <div class="tut-section-title">v0.1 — Launch</div>
+            <div class="tut-item"><span class="tut-icon">💎</span><span>Click the gem to earn Money$. Buy upgrades to increase your income per click and per second.</span></div>
+            <div class="tut-item"><span class="tut-icon">🐱</span><span>Fire Damage is the core clicker upgrade. Others add passive income.</span></div>
+        </div>
+
+        <button class="tut-close" id="patchnotes-close-btn">Close</button>
+    </div>
+</div>
+
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+<script>
+// Redirect upgrades.js to render into #upgrade-list instead of #upgrades-container
+// upgrades.js is imported FIRST so it's call #1 to getElementById("upgrades-container")
+(function(){
+    var _orig = document.getElementById.bind(document);
+    var redirected = false;
+    document.getElementById = function(id){
+        if(!redirected && id === 'upgrades-container'){
+            redirected = true; // only redirect the first call (upgrades.js)
+            var ul = _orig('upgrade-list');
+            if(ul) return ul;
+        }
+        return _orig(id);
+    };
+    window.addEventListener('load', function(){ document.getElementById = _orig; });
+})();
+</script>
+<script type="module" src="index.js"></script>
+</body>
+</html>
